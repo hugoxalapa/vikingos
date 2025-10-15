@@ -1,10 +1,10 @@
-/* Vikingos - Prototipo mÃ³vil HTML5 Canvas */
+/* Vikingos - Prototipo móvil HTML5 Canvas */
 (function(){
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
 
-  let W = 360, H = 640; // tamaÃ±o lÃ³gico
+  let W = 360, H = 640; // tamaño lógico
   function resize(){
     const vw = Math.min(window.innerWidth, 430);
     const vh = Math.min(window.innerHeight, 920);
@@ -49,7 +49,7 @@
   const splashEl = document.getElementById('splash');
   const startBtn = document.getElementById('start');
 
-  // ImÃ¡genes de equipos
+  // Imágenes de equipos
   const imgVikingos = new Image(); imgVikingos.src = 'assets/vikingos.svg';
   let imgOpponent = new Image();
   let opponentName = 'Rival';
@@ -120,9 +120,9 @@
 
   // Config
   const PASS_SCALE = 3.0;      // fuerza de pase vs arrastre
-  const PASS_MAX = 600;        // velocidad mÃ¡x px/s
+  const PASS_MAX = 600;        // velocidad máx px/s
   const CATCH_RADIUS = 22;     // radio de atrape
-  const INTERCEPT_RADIUS = 22; // radio de intercepciÃ³n
+  const INTERCEPT_RADIUS = 22; // radio de intercepción
   const ROUND_MAX = 5.0;       // seg (timer visible)
   // Temporizadores y ajustes por equipo
   const DEFENSE_TIMER = 5.0;   // tiempo para interceptar en defensa
@@ -148,7 +148,7 @@
         return 1.0; // velocidad actual
       case 'Perros':
       case 'Tlacuaches':
-        return 0.6; // mÃ¡s drÃ¡stico (bastante mÃ¡s lento)
+        return 0.6; // más drástico (bastante más lento)
       case 'Panteras':
       case 'Plateados':
         return 0.4; // muy lento
@@ -178,12 +178,12 @@
     receiver.x = field.right() - getEndZoneW()/2; receiver.y = clamp(H/2 + randRange(-120,120), field.top+60, field.bottom()-60); receiver.vy = 90 * (Math.random() < 0.5 ? -1 : 1);
     ball.x = qb.x; ball.y = qb.y; ball.vx = 0; ball.vy = 0; ball.flying = false;
     state = 'aim';
-    // Ajustar tiempo de ronda segÃºn modo/equipo
+    // Ajustar tiempo de ronda según modo/equipo
     if(mode === 'offense'){
       roundTime = getOffenseTimeForTeam(opponentName);
       timerRunning = true;
     } else {
-      roundTime = DEFENSE_TIMER; // en defensa el cronÃ³metro arranca tras el lanzamiento
+      roundTime = DEFENSE_TIMER; // en defensa el cronómetro arranca tras el lanzamiento
       timerRunning = false;
     }
     hideOverlay();
@@ -213,7 +213,7 @@
     const aiSpeedFactor = getDefenseSpeedFactor(opponentName); // mismas reglas de velocidad
     for(let i=0;i<3;i++){
       const range = randRange(36, 56);
-      const speed = randRange(60, 100) * aiSpeedFactor; // defensivos mÃ¡s lentos segÃºn rival
+      const speed = randRange(60, 100) * aiSpeedFactor; // defensivos más lentos según rival
       defendersAI.push({
         x: centerX + randRange(-20,20),
         y: clamp(laneYs[i], field.top+20, field.bottom()-20),
@@ -492,7 +492,7 @@
   function norm(x,y){ const L = Math.hypot(x,y)||1; return {x:x/L, y:y/L}; }
   function randRange(a,b){ return a + Math.random()*(b-a); }
 
-  // Entrada tÃ¡ctil / mouse
+  // Entrada táctil / mouse
   function screenToCanvas(e){
     const rect = canvas.getBoundingClientRect();
     return { x: (e.clientX - rect.left), y: (e.clientY - rect.top) };
@@ -505,7 +505,7 @@
         input.active = true; input.sx = p.x; input.sy = p.y; input.x = p.x; input.y = p.y;
       }
     } else {
-      // Defensa: solo flechas mueven a los jugadores (sin arrastre tÃ¡ctil)
+      // Defensa: solo flechas mueven a los jugadores (sin arrastre táctil)
       return;
     }
   });
@@ -534,7 +534,7 @@
 
   // IA del lanzamiento en modo defensa
   function aiThrow(precise=false){
-    // QB usa posiciÃ³n actual
+    // QB usa posición actual
     ball.x = qb.x; ball.y = qb.y;
     // Receptor a la derecha
     receiver.x = field.right() - getEndZoneW()/2; receiver.y = clamp(H/2 + randRange(-140,140), field.top+60, field.bottom()-60);
@@ -584,55 +584,75 @@
   }
 
   function updateHud(){
-    if(roundEl){ roundEl.textContent = `Ronda ${Math.min(currentRound+1, roundsPlan.length)}/${roundsPlan.length}`; }
-    if(scoreEl){ scoreEl.textContent = `TÃº ${playerScore} - ${opponentScore} ${opponentName}`; }
-    if(timerEl){ timerEl.textContent = `${Math.max(0, roundTime).toFixed(1)}s`; }
-    modeEl.textContent = `Modo: ${mode === 'offense' ? 'Ofensiva' : 'Defensa'}`;
-    // Corrige marcador con 'Tú' usando escape unicode
-    if(scoreEl){ scoreEl.textContent = `T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`; }
+    if(roundEl){
+      roundEl.textContent = `Ronda ${Math.min(currentRound + 1, roundsPlan.length)}/${roundsPlan.length}`;
+    }
+    if(scoreEl){
+      scoreEl.textContent = `T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`;
+    }
+    if(timerEl){
+      timerEl.textContent = `${Math.max(0, roundTime).toFixed(1)}s`;
+    }
+    if(modeEl){
+      modeEl.textContent = `Modo: ${mode === 'offense' ? 'Ofensiva' : 'Defensa'}`;
+    }
   }
 
-  // Normalización de textos: reemplazo seguro de finishRound y marcador 'Tú'
-  try {
-    const __origFinishRound = finishRound;
-    finishRound = function(outcome){
-      let success = false;
-      let msg = '';
-      if(outcome === 'offense_catch'){
-        if(mode === 'offense'){ playerScore += 6; success = true; msg = 'Es tu chamba: \u00A1anotaci\u00F3n!'; }
-        else { opponentScore += 6; success = false; msg = 'Mosco se enoja: te anotaron.'; }
-      } else if(outcome === 'interception'){
-        if(mode === 'defense'){ success = true; msg = 'Es tu chamba: \u00A1intercepci\u00F3n!'; }
-        else { success = false; msg = 'Mosco se enoja: interceptado.'; }
-      } else if(outcome === 'timeout'){
-        msg = (mode === 'offense') ? 'Mosco se enoja: se acab\u00F3 el tiempo.' : 'Mosco se enoja: no interceptaste a tiempo.';
-      } else if(outcome === 'incomplete' || outcome === 'out_of_bounds'){
-        msg = (mode === 'offense') ? 'Mosco se enoja: pase fallido.' : 'Mosco se enoja: pase incompleto (sin intercepci\u00F3n).';
-      }
-      // Asegura HUD con 'Tú'
-      if(scoreEl){ scoreEl.textContent = `T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`; }
-      updateHud();
-      const last = (currentRound >= roundsPlan.length - 1);
-      if(last){
-        const won = playerScore > opponentScore;
-        const phrases = ['LA CAGASTE','Se te caen los calzones','LOSER','Por no hacerme caso'];
-        const loseMsg = phrases[Math.floor(Math.random()*phrases.length)];
-        const result = won ? 'FELICIDADES GANASTE' : loseMsg;
-        const finalMsg = `${result}\nMarcador final: T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`;
-        if(moscoImg){ moscoImg.src = won ? 'assets/mosco_ganador.svg' : 'assets/mosco_perdedor.svg'; }
-        showOverlay(finalMsg, won);
-        try{ if(won && typeof spawnStars==='function') spawnStars(50); else if(!won && typeof spawnPoop==='function') spawnPoop(28); }catch(e){}
-        ensureFinalUI(won);
-        postAction = 'restart';
-        againBtn.textContent = 'Nuevo juego';
-      } else {
-        showOverlay(`${msg}\nMarcador: T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`, success);
-        postAction = 'next';
-        againBtn.textContent = 'Siguiente ronda';
-      }
-    }
-  } catch(e) {}
+  function finishRound(outcome){
+    let success = false;
+    let message = '';
 
+    if(outcome === 'offense_catch'){
+      if(mode === 'offense'){
+        playerScore += 6;
+        success = true;
+        message = 'Es tu chamba: anotación.';
+      } else {
+        opponentScore += 6;
+        message = 'Mosco se enoja: te anotaron.';
+      }
+    } else if(outcome === 'interception'){
+      if(mode === 'defense'){
+        success = true;
+        message = 'Es tu chamba: intercepción.';
+      } else {
+        message = 'Mosco se enoja: interceptado.';
+      }
+    } else if(outcome === 'timeout'){
+      message = (mode === 'offense')
+        ? 'Mosco se enoja: se acabó el tiempo.'
+        : 'Mosco se enoja: no interceptaste a tiempo.';
+    } else if(outcome === 'incomplete' || outcome === 'out_of_bounds'){
+      message = (mode === 'offense')
+        ? 'Mosco se enoja: pase fallido.'
+        : 'Mosco se enoja: pase incompleto (sin intercepción).';
+    }
+
+    updateHud();
+    const scoreLabel = `T\u00FA ${playerScore} - ${opponentScore} ${opponentName}`;
+    const isLastRound = currentRound >= roundsPlan.length - 1;
+
+    state = 'result';
+    timerRunning = false;
+
+    if(isLastRound){
+      const won = playerScore > opponentScore;
+      postAction = 'restart';
+      if(againBtn){ againBtn.textContent = 'Nuevo juego'; }
+      showFinalSplash(won);
+      return;
+    }
+
+    showOverlay(`${message}\nMarcador: ${scoreLabel}`, success);
+    postAction = 'next';
+    if(againBtn){ againBtn.textContent = 'Siguiente ronda'; }
+  }
+
+
+
+
+
+  
   function startRound(){
     setMode(roundsPlan[currentRound]);
     resetPositions();
@@ -658,7 +678,6 @@
     if(finalResultsEl){ finalResultsEl.classList.remove('hidden'); }
     // prepara formulario y difiere la tabla hasta que se guarde
     ensureFinalUI(won);
-    if(frSave){ frSave.onclick = ()=>{ const name = (frName && frName.value || '').trim() || 'Anónimo'; addScoreEntry(name, won); renderScores(); }; }
     if(frNew){ frNew.onclick = ()=>{ finalResultsEl.classList.add('hidden'); newGame(); } }
     updateControlsVisibility();
   }
@@ -683,67 +702,10 @@
     updateControlsVisibility();
   }
 
-  function finishRound(outcome){
-    let success = false;
-    let msg = '';
-    if(outcome === 'offense_catch'){
-      if(mode === 'offense'){ playerScore += 6; success = true; msg = 'Es tu chamba: Â¡anotaciÃ³n!'; }
-      else { opponentScore += 6; success = false; msg = 'Mosco se enoja: te anotaron.'; }
-    } else if(outcome === 'interception'){
-      if(mode === 'defense'){ success = true; msg = 'Es tu chamba: Â¡intercepciÃ³n!'; }
-      else { success = false; msg = 'Mosco se enoja: interceptado.'; }
-    } else if(outcome === 'timeout'){
-      msg = (mode === 'offense') ? 'Mosco se enoja: se acabÃ³ el tiempo.' : 'Mosco se enoja: no interceptaste a tiempo.';
-    } else if(outcome === 'incomplete' || outcome === 'out_of_bounds'){
-      msg = (mode === 'offense') ? 'Mosco se enoja: pase fallido.' : 'Mosco se enoja: pase incompleto (sin intercepciÃ³n).';
-    }
-    // Si es la última ronda, saltar a splash final (ganador/perdedor)
-    const __isLastRound = (currentRound >= roundsPlan.length - 1);
-    if(__isLastRound){
-      const __won = playerScore > opponentScore;
-      try{ showFinalSplash(__won); }catch(e){ /* fallback: overlay */ showOverlay(__won ? 'FELICIDADES GANASTE' : 'Perdiste.'); }
-      postAction = 'restart';
-      if(againBtn) againBtn.textContent = 'Nuevo juego';
-      state = 'result';
-      timerRunning = false;
-      return;
-    }
-    updateHud();
 
-    const last = (currentRound >= roundsPlan.length - 1);
-    if(last){
-      const result = (playerScore > opponentScore) ? 'Â¡Ganaste!' : (playerScore < opponentScore ? 'Perdiste.' : 'Empate.');
-      const finalMsg = `${result} Marcador final: TÃº ${playerScore} - ${opponentScore} ${opponentName}`;
-      showOverlay(finalMsg, playerScore >= opponentScore);
-      postAction = 'restart';
-      againBtn.textContent = 'Nuevo juego';
-    } else {
-      showOverlay(`${msg}\nMarcador: TÃº ${playerScore} - ${opponentScore} ${opponentName}`, success);
-      postAction = 'next';
-      againBtn.textContent = 'Siguiente ronda';
-    }
-  }
-
-  // Override para mostrar splash final tras la ronda 6
-  try{
-    const __finishRoundOrig = finishRound;
-    finishRound = function(outcome){
-      const isLast = (currentRound >= roundsPlan.length - 1);
-      if(isLast){
-        const won = playerScore > opponentScore;
-        showFinalSplash(won);
-        postAction = 'restart';
-        if(againBtn) againBtn.textContent = 'Nuevo juego';
-        state = 'result';
-        timerRunning = false;
-        return;
-      }
-      return __finishRoundOrig(outcome);
-    };
-  }catch(e){}
 
   function update(dt){
-    // Si la ronda terminÃ³, congela todo movimiento
+    // Si la ronda terminó, congela todo movimiento
     if(state === 'result'){
       qb.vy = 0;
       receiver.vy = 0;
@@ -760,7 +722,7 @@
         return;
       }
     }
-    // ProgramaciÃ³n de lanzamiento en defensa
+    // Programación de lanzamiento en defensa
     if(mode === 'defense' && state === 'aim' && defenseThrowScheduled && !ball.flying){
       defenseThrowElapsed += dt;
       if(defenseThrowElapsed >= defenseThrowDelay){
@@ -768,13 +730,13 @@
         aiThrow(true);
       }
     }
-    // Mover receptor (rebota vertical en lÃ­mites)
+    // Mover receptor (rebota vertical en límites)
     receiver.y += receiver.vy * dt;
     if(receiver.y < field.top+40){ receiver.y = field.top+40; receiver.vy *= -1; }
     if(receiver.y > field.bottom()-40){ receiver.y = field.bottom()-40; receiver.vy *= -1; }
 
     if(mode === 'defense'){
-      // Mover QB antes del lanzamiento y pegar el balÃ³n
+      // Mover QB antes del lanzamiento y pegar el balón
       if(state === 'aim' && !ball.flying){
         qb.y += qb.vy * dt;
         if(qb.y < field.top+60){ qb.y = field.top+60; qb.vy *= -1; }
@@ -788,7 +750,7 @@
         d.y = clamp(d.y, field.top+10, field.bottom()-10);
       }
     } else {
-      // Defensores IA: patrulla y ligera persecuciÃ³n
+      // Defensores IA: patrulla y ligera persecución
       for(const d of defendersAI){
         d.x += d.patrolDir * d.patrolSpeed * dt;
         if(d.x > d.patrolCenterX + d.patrolRange){ d.x = d.patrolCenterX + d.patrolRange; d.patrolDir = -1; }
@@ -833,7 +795,7 @@
   function draw(){
     ctx.clearRect(0,0,W,H);
     drawField();
-    // Jugadores y balÃ³n (usar imÃ¡genes por equipo)
+    // Jugadores y balón (usar imágenes por equipo)
     if(mode === 'offense'){
       drawSprite(qb.x, qb.y, imgVikingos, '#ffd34d');
       drawSprite(receiver.x, receiver.y, imgVikingos, '#ffd34d');
@@ -845,7 +807,7 @@
     }
     drawBall(ball.x, ball.y);
 
-    // Flecha de direcciÃ³n en ofensiva mientras apuntas
+    // Flecha de dirección en ofensiva mientras apuntas
     if(mode === 'offense' && state==='aim' && input.active){
       const vxAim = qb.x - input.x;
       const vyAim = qb.y - input.y;
@@ -867,9 +829,9 @@
     ctx.fillStyle = '#11352b';
     ctx.fillRect(fx, fy, fw, fh);
     const endZoneW = getEndZoneW();
-    // Solo lado derecho con menos lÃ­neas
+    // Solo lado derecho con menos líneas
     drawDiagonalStripes(fx + fw - endZoneW, fy, endZoneW, fh, '#ffffff', 18);
-    // LÃ­neas verticales
+    // Líneas verticales
     const xEndZone = fx + fw - endZoneW;
     drawVerticalLine(xEndZone, fy, fh, '#ffffff', 2);
     const playersLineX = (defendersPlayer && defendersPlayer.length) ? defendersPlayer[0].x : (fx + fw * 0.5);
@@ -885,7 +847,7 @@
     if(label){ ctx.fillStyle = '#0c1320'; ctx.font = '10px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label, x, y); }
   }
   function drawSprite(x,y,img,fallbackColor){
-    const size = 42; // jugadores un poco mÃ¡s grandes
+    const size = 42; // jugadores un poco más grandes
     if(img && img.complete){ ctx.drawImage(img, x - size/2, y - size/2, size, size); }
     else { drawPlayer(x,y,fallbackColor); }
   }
@@ -983,7 +945,7 @@
     window.addEventListener('pointerup', ()=> aimPadRelease());
   }
 
-  // SelecciÃ³n de equipo rival
+  // Selección de equipo rival
   if(teamButtons && teamButtons.length){
     teamButtons.forEach(btn=>{
       btn.addEventListener('click', ()=>{
@@ -995,7 +957,7 @@
     });
   }
 
-  // SelecciÃ³n de capitÃ¡n
+  // Selección de capitán
   function showCaptainSelect(){
     selectedCaptain = null;
     if(captainSelectEl){
@@ -1030,11 +992,11 @@
           updateControlsVisibility();
         } else {
           removedCaptains.add(cap);
-          // Marca visualmente el capitÃ¡n invÃ¡lido con cruz roja
+          // Marca visualmente el capitán inválido con cruz roja
           btn.classList.add('invalid');
           btn.disabled = true;
           if(!btn.querySelector('.invalid-cross')){ const cross = document.createElement('div'); cross.className='invalid-cross'; const b1=document.createElement('div'); b1.className='bar b1'; const b2=document.createElement('div'); b2.className='bar b2'; cross.appendChild(b1); cross.appendChild(b2); btn.appendChild(cross); }
-          showOverlay('Imposible. Elige otro capitÃ¡n.', false);
+          showOverlay('Imposible. Elige otro capitán.', false);
           postAction = 'captain';
           if(againBtn){ againBtn.textContent = 'Elegir de nuevo'; }
         }
@@ -1042,7 +1004,7 @@
     });
   }
 
-  // SelecciÃ³n de capitÃ¡n
+  // Selección de capitán
   // Bucle principal
   function loop(t){
     const time = t/1000;

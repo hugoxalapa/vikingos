@@ -27,7 +27,7 @@ button:active{transform:translateY(1px)}
 #moscoImg{width:180px;height:180px;object-fit:contain;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4);background:#222;opacity:1;filter:none}
 #message{font-size:20px;font-weight:800;white-space:pre-line;line-height:1.25}
 
-/* SelecciÃ³n de equipo rival */
+/* Seleccion de equipo rival */
 #teamSelect{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 #teamSelect.hidden{display:none}
 #teamSelect .panel{background:#121a2a;border:1px solid #2a3858;border-radius:16px;padding:16px 16px 10px;max-width:380px;width:auto;box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -51,20 +51,20 @@ button:active{transform:translateY(1px)}
 #btnUp::before{background-image:url('assets/arrow_up.svg')}
 #btnDown::before{background-image:url('assets/arrow_down.svg')}
 
-/* Control de punterÃ­a para ofensiva */
+/* Control de punteria para ofensiva */
 #aimPad{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;
   background:#24314e; border:2px solid #3a4b71; box-shadow:0 6px 0 rgba(0,0,0,.25); cursor:pointer; z-index:30;
   display:flex; align-items:center; justify-content:center; backdrop-filter:blur(2px); touch-action:none}
 #aimPad::after{content:'';width:8px;height:8px;border-radius:50%;background:#ffd34d;opacity:.85;box-shadow:0 0 0 6px rgba(255,211,77,.15)}
 #aimPad.hidden{display:none}
 
-/* Evitar selecciÃ³n de texto y callouts en mÃ³vil (excepto inputs) */
+/* Evitar seleccion de texto y callouts en movil (excepto inputs) */
 body, #app, canvas, button, #overlay, #finalResults, #finalSplash, #controls, #captainSelect, #teamSelect, .panel, .scores, #aimPad{
   -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }
 .final-form input{ -webkit-user-select:text; user-select:text; }
 
-/* Oculta duplicados en HUD (ahora estÃ¡n en la pleca) */
+/* Oculta duplicados en HUD (ahora estan en la pleca) */
 #hud #mode, #hud #round, #hud #score, #hud #timer{display:none}
 #hud .buttons{display:none}
 
@@ -104,7 +104,7 @@ body, #app, canvas, button, #overlay, #finalResults, #finalSplash, #controls, #c
 #finalResults.hidden{display:none}
 #finalResults .panel{background:#121a2a;border:1px solid #2a3858;border-radius:16px;padding:16px 16px 10px;max-width:440px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 
-/* SelecciÃ³n de capitÃ¡n (mismas reglas de teamSelect) */
+/* Seleccion de capitan (mismas reglas de teamSelect) */
 #captainSelect{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 #captainSelect.hidden{display:none}
 #captainSelect .panel{background:#121a2a;border:1px solid #2a3858;border-radius:16px;padding:16px 16px 10px;max-width:380px;width:auto;box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -127,11 +127,11 @@ body, #app, canvas, button, #overlay, #finalResults, #finalSplash, #controls, #c
 @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,211,77,.6),0 3px 0 #a07f12}70%{box-shadow:0 0 0 16px rgba(255,211,77,0),0 3px 0 #a07f12}100%{box-shadow:0 0 0 0 rgba(255,211,77,0),0 3px 0 #a07f12}}
 
-/* CapitÃ¡n: marcar invÃ¡lidos solo con cruz roja (sin opacidad) */
+/* Capitan: marcar invalidos solo con cruz roja (sin opacidad) */
 #captainSelect .team.invalid{position:relative;pointer-events:none}
 #captainSelect .team .invalid-cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;pointer-events:none;z-index:3}
 #captainSelect .team .invalid-cross::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 3px #ff1f2d}
 #captainSelect .team .invalid-cross .bar{position:absolute;left:50%;top:50%;width:64px;height:10px;background:#ff1f2d;border-radius:6px;transform-origin:center}
 #captainSelect .team .invalid-cross .bar.b1{transform:translate(-50%,-50%) rotate(45deg)}
 #captainSelect .team .invalid-cross .bar.b2{transform:translate(-50%,-50%) rotate(-45deg)}
-#captainSelect .team.invalid::after{content:'âœ–';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff4d4d;font-size:56px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.4);pointer-events:none;z-index:2}
+#captainSelect .team.invalid::after{content:'✖';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff4d4d;font-size:56px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.4);pointer-events:none;z-index:2}
