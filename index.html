@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Vikingos</title>
+    <meta name="description" content="Juega el Juego de Vikingos — vive la emoción de jugar en Vikingos." />
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:title" content="Juego de Vikingos" />
+    <meta property="og:description" content="Juega el Juego de Vikingos — vive la emoción de jugar en Vikingos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://vikingos.xalapa.com/" />
+    <meta property="og:image" content="https://vikingos.xalapa.com/prev.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Vikingos" />
+    <!-- Twitter (por compatibilidad) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Juego de Vikingos" />
+    <meta name="twitter:description" content="Juega el Juego de Vikingos — vive la emoción de jugar en Vikingos." />
+    <meta name="twitter:image" content="https://vikingos.xalapa.com/prev.png" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Preload key images for smoother first render -->
+    <link rel="preload" as="image" href="assets/vikingos.svg" type="image/svg+xml" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/rival.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/rhinos.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/tlacuaches.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/plateados.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/panteras.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/perros.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/corsarios.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_serio.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_ganador.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_perdedor.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_enojado.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_enojado2.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/mosco_capitan.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/coach_belichick.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/coach_andy.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/coach_tomlin.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/arrow_up.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/arrow_down.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="game-wrap">
+        <div id="topbar" class="pleca">
+          <div id="mode">Modo: Ofensiva</div>
+          <div id="round">Ronda 1/6</div>
+          <div id="score">Tú 0 - 0 Rival</div>
+          <div id="timer">5.0s</div>
+        </div>
+        <canvas id="game"></canvas>
+      </div>
+      <div id="hud">
+        <div id="mode">Modo: Ofensiva</div>
+        <div id="round">Ronda 1/6</div>
+        <div id="score">Tú 0 - 0 Rival</div>
+        <div id="timer">5.0s</div>
+      </div>
+
+      <div id="splash">
+        <div class="splash-card">
+          <img class="splash-logo" src="assets/vikingos.svg" alt="Vikingos" />
+          <h1 class="splash-title">Juego de Vikingos</h1>
+          <button id="start" class="splash-start" type="button">Comenzar</button>
+        </div>
+      </div>
+
+      <div id="controls" class="hidden" aria-hidden="true">
+        <button id="btnUp" aria-label="Mover arriba" type="button"></button>
+        <button id="btnDown" aria-label="Mover abajo" type="button"></button>
+      </div>
+
+      <div id="overlay" class="hidden">
+        <img id="moscoImg" alt="Mosco" />
+        <div id="message"></div>
+        <button id="again">Siguiente</button>
+      </div>
+
+      <!-- Control de puntería (ofensiva) -->
+      <div id="aimPad" class="hidden" aria-label="Control de pase" role="button"></div>
+
+      <!-- Pantalla final: splash ganador/perdedor -->
+      <div id="finalSplash" class="hidden">
+        <div class="splash-card">
+          <img id="finalImg" class="splash-logo" alt="Resultado" />
+          <h1 id="finalTitle" class="splash-title"></h1>
+          <button id="finalContinue" class="splash-start" type="button">Ver resultados</button>
+        </div>
+        <div class="anim-layer"></div>
+      </div>
+
+      <!-- Pantalla final: resultados y guardar nombre -->
+      <div id="finalResults" class="hidden">
+        <div class="panel">
+          <h2>Resultados</h2>
+          <div class="final-hint">Escribe tu nombre para guardar tu score.</div>
+          <div class="final-form">
+            <input id="frName" placeholder="Tu nombre" maxlength="20" />
+            <button id="frSave" type="button">Guardar score</button>
+          </div>
+          <div id="frScores" class="scores"></div>
+          <div style="display:flex;justify-content:center;margin-top:10px">
+            <button id="frNew" type="button">Nuevo juego</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="captainSelect" class="hidden">
+        <div class="panel">
+          <h2>Elige a tu capitán</h2>
+          <div class="teams">
+            <button class="team captain" data-captain="Bill Belichick">
+              <img src="assets/coach_belichick.svg" alt="Bill Belichick" />
+              <span>Bill Belichick</span>
+            </button>
+            <button class="team captain" data-captain="Andy Reid">
+              <img src="assets/coach_andy.svg" alt="Andy Reid" />
+              <span>Andy Reid</span>
+            </button>
+            <button class="team captain" data-captain="Mike Tomlin">
+              <img src="assets/coach_tomlin.svg" alt="Mike Tomlin" />
+              <span>Mike Tomlin</span>
+            </button>
+            <button class="team captain" data-captain="Mosco">
+              <img src="assets/mosco_serio.svg" alt="Mosco" />
+              <span>Mosco</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="teamSelect" class="hidden">
+        <div class="panel">
+          <h2>¿Contra qué equipo quieres jugar?</h2>
+          <div class="teams">
+            <button class="team" data-team="Rhinos">
+              <img src="assets/rhinos.svg" alt="Rhinos" />
+              <span>Difícil</span>
+            </button>
+            <button class="team" data-team="Tlacuaches">
+              <img src="assets/tlacuaches.svg" alt="Tlacuaches" />
+              <span>Media</span>
+            </button>
+            <button class="team" data-team="Plateados">
+              <img src="assets/plateados.svg" alt="Plateados" />
+              <span>Fácil</span>
+            </button>
+            <button class="team" data-team="Panteras">
+              <img src="assets/panteras.svg" alt="Panteras" />
+              <span>Fácil</span>
+            </button>
+            <button class="team" data-team="Perros">
+              <img src="assets/perros.svg" alt="Perros" />
+              <span>Media</span>
+            </button>
+            <button class="team" data-team="Corsarios">
+              <img src="assets/corsarios.svg" alt="Corsarios" />
+              <span>Difícil</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="game.js?v=20251014"></script>
+    <script src='server-only.js?v=1'></script>\n  </body>
+  </html>
